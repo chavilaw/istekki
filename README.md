@@ -88,7 +88,6 @@ istekki/
 
 To compile the binary:
 
-bash
 
 ```bash
 go build -o istekki
@@ -98,7 +97,6 @@ go build -o istekki
 
 Extract all non-empty form fields from a PDF into a JSON file:
 
-bash
 
 ```bash
 ./istekki -cmd extract -in sample.pdf -out data.json
@@ -112,7 +110,6 @@ bash
 
 Read a previously generated JSON file and print a report:
 
-bash
 
 ```bash
 ./istekki -cmd report -in data.json
@@ -125,7 +122,6 @@ bash
 
 ## 🔍 Example
 
-bash
 
 ```bash
 # Extract fields
