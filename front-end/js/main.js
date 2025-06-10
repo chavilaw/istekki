@@ -4,17 +4,39 @@ document.addEventListener('DOMContentLoaded', function() {
     
     function init() {
         const generateButton = document.querySelector('.button button');
-        if (generateButton) {
-            generateButton.addEventListener('click', function() {
-                const summaryDiv = document.querySelector('.summary');
-                if (summaryDiv) {
-                    summaryDiv.classList.add('show');
+        const fileInput = document.getElementById('fileInput');
+        const textarea = document.querySelector('.summary textarea');
+
+        if (generateButton && fileInput && textarea) {
+            generateButton.addEventListener('click', async function() {
+                if (!fileInput.files || fileInput.files.length === 0) {
+                    alert('Please select a PDF file first!');
+                    return;
+                }
+                const file = fileInput.files[0];
+                const formData = new FormData();
+                formData.append('pdf', file);
+
+                textarea.value = "Processing...";
+
+                try {
+                    const response = await fetch('/upload', {
+                        method: 'POST',
+                        body: formData
+                    });
+                    if (!response.ok) {
+                        textarea.value = "Error: " + response.statusText;
+                        return;
+                    }
+                    const data = await response.json();
+                    textarea.value = JSON.stringify(data, null, 2);
+                } catch (err) {
+                    textarea.value = "Error: " + err;
                 }
             });
         }
 
         // Add file input change handler
-        const fileInput = document.getElementById('fileInput');
         if (fileInput) {
             fileInput.addEventListener('change', function(ev) {
                 const files = ev.target.files;
