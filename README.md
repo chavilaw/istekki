@@ -27,7 +27,6 @@ A simple Go CLI tool to extract filled form fields from a tagged PDF (AcroForm) 
 
 1. **Clone the repository**
     
-    bash
     
     ```bash
     git clone https://github.com/<your-username>/istekki.git
@@ -35,8 +34,7 @@ A simple Go CLI tool to extract filled form fields from a tagged PDF (AcroForm) 
     ```
     
 2. **Initialize Go modules**
-    
-    bash
+
     
     ```bash
     go mod tidy
@@ -44,7 +42,7 @@ A simple Go CLI tool to extract filled form fields from a tagged PDF (AcroForm) 
     
 3. **Fetch UniPDF**
     
-    bash
+
     
     ```bash
     go get github.com/unidoc/unipdf/v3@latest
