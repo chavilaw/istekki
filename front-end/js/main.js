@@ -9,6 +9,12 @@ document.addEventListener('DOMContentLoaded', function() {
 
         if (generateButton && fileInput && textarea) {
             generateButton.addEventListener('click', async function() {
+                // Show the summary div
+                const summaryDiv = document.querySelector('.summary');
+                if (summaryDiv) {
+                    summaryDiv.classList.add('show');
+                }
+
                 if (!fileInput.files || fileInput.files.length === 0) {
                     alert('Please select a PDF file first!');
                     return;
@@ -29,7 +35,30 @@ document.addEventListener('DOMContentLoaded', function() {
                         return;
                     }
                     const data = await response.json();
-                    textarea.value = JSON.stringify(data, null, 2);
+                    // Group and label fields for a more readable summary
+                    let output = '';
+                    output += 'Opiskelijan tiedot:\n';
+                    output += `Etunimi: ${data['Etunimi'] || ''}\n`;
+                    output += `Sukunimi: ${data['Sukunimi'] || ''}\n`;
+                    output += `Henkilötunnus: ${data['Henkilötunnus'] || ''}\n\n`;
+
+                    output += 'Yhteyshenkilö:\n';
+                    output += `${data['Hoitavan tahon yhteyshenkilö nimi ja ammatti yhteystiedot puhelinnumero puhelinaika ja sähköpostiosoite'] || ''}\n\n`;
+
+                    output += `Koulu: ${data['Koulu  luokka  ryhmä'] || ''}\n\n`;
+
+                    output += 'Lääkäri / psykologi:\n';
+                    output += `Allekirjoitus ja nimenselvennys: ${data['Lääkäri / psykolgi - allekirjoitus ja nimenselvennys'] || ''}\n\n`;
+
+                    output += `Paikka ja päivämäärä: ${data['Paikka ja päivämäärä'] || ''}\n\n`;
+
+                    output += `Selvityksen johtopäätös: ${data['Selvityksen keskeinen johtopäätösperuste'] || ''}\n\n`;
+
+                    output += 'Aikaväli:\n';
+                    output += `alkupäivä: ${data['alkupäivä'] || ''}\n`;
+                    output += `loppupäivä: ${data['loppupäivä'] || ''}\n`;
+
+                    textarea.value = output;
                 } catch (err) {
                     textarea.value = "Error: " + err;
                 }
