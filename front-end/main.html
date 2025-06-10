@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="css/main.css">
     <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/login.css">
     <link href='https://fonts.googleapis.com/css?family=Roboto' rel='stylesheet'>
     <title>Istekki</title>
     <script src="js/main.js" defer></script>
@@ -21,33 +22,35 @@
                     <nav>
                         <ul>
                             <li><a href="Login.html">Login</a></li>
-                            <li class="bookdemo"><a href="Bookdemo.html">Book Demo</a></li>
+                            <li class="bookdemo"><a href="demo.html">Book Demo</a></li>
                         </ul>
                     </nav>
                 </div>
             </div>
         </div>
-
     </header>
 
     <div class="wrapper">
-
         <div class="drop">
             <h3>Summarize your documents in a click</h3>
             <p>Upload your medical pdf files and get a summary for healthcare professionals in seconds</p>
 
-            <div id="drop-zone" ondrop="dropHandler(event); "ondragover="dragOverHandler(event);">
-                <i>Drop or click to upload</i>
+            <input type="file" id="fileInput" accept=".pdf" style="display: none;">
+            <div id="drop-zone" onclick="document.getElementById('fileInput').click()" ondrop="dropHandler(event)" ondragover="dragOverHandler(event)" ondragenter="dragEnterHandler(event)" ondragleave="dragLeaveHandler(event)">
+                <i>Drop or Click to upload</i>
             </div>
 
-        </div>  
+            <div class="button">
+                <button>Generate Summary</button>
+            </div>
+        </div>
 
+        <div class="summary">
+            <textarea readonly></textarea>
+        </div>
     </div>
 
     <footer>
-
     </footer>
-
-    
 </body>
 </html>
