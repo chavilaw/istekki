@@ -1,16 +1,34 @@
 package main
 
 import (
+	"encoding/json"
 	"flag"
 	"fmt"
+	"io"
 	"log"
+	"net/http"
+	"os"
 )
 
 func main() {
-	cmd := flag.String("cmd", "extract", "`extract` or `report`")
+	mode := flag.String("mode", "cli", "cli or server")
+	cmd := flag.String("cmd", "extract", "`extract` or `report` (cli mode only)")
 	in := flag.String("in", "", "input file (PDF for extract, JSON for report)")
 	out := flag.String("out", "", "output JSON file (only for extract)")
 	flag.Parse()
+
+	if *mode == "server" {
+		// Serve static files from the front-end directory
+		fs := http.FileServer(http.Dir("front-end"))
+		http.Handle("/", fs)
+
+		// Handle PDF upload
+		http.HandleFunc("/upload", handleUpload)
+
+		fmt.Println("Server running on http://localhost:8081")
+		log.Fatal(http.ListenAndServe(":8081", nil))
+		return
+	}
 
 	switch *cmd {
 	case "extract":
@@ -39,4 +57,36 @@ func main() {
 	default:
 		log.Fatalf("unknown cmd %q", *cmd)
 	}
+}
+
+func handleUpload(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+	file, _, err := r.FormFile("pdf")
+	if err != nil {
+		http.Error(w, "Failed to read file", http.StatusBadRequest)
+		return
+	}
+	defer file.Close()
+
+	// Save the uploaded file temporarily
+	tmpFile, err := os.CreateTemp("", "upload-*.pdf")
+	if err != nil {
+		http.Error(w, "Failed to save file", http.StatusInternalServerError)
+		return
+	}
+	defer os.Remove(tmpFile.Name())
+	io.Copy(tmpFile, file)
+	tmpFile.Close()
+
+	fields, err := ExtractFields(tmpFile.Name())
+	if err != nil {
+		http.Error(w, "Failed to extract fields", http.StatusInternalServerError)
+		return
+	}
+
+	w.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(w).Encode(fields)
 }
