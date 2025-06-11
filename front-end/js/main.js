@@ -110,30 +110,36 @@ function dropHandler(ev) {
     ev.preventDefault();
     ev.stopPropagation();
 
+    let file = null;
     if (ev.dataTransfer.items) {
         // Use DataTransferItemList interface to access the file(s)
-        [...ev.dataTransfer.items].forEach((item, i) => {
-            // If dropped items aren't files, reject them
+        for (const item of ev.dataTransfer.items) {
             if (item.kind === 'file') {
-                const file = item.getAsFile();
-                if (file.type === 'application/pdf') {
-                    console.log(`File ${i}: ${file.name}`);
-                    updateDropZoneText(file.name);
-                } else {
-                    alert('Please drop a PDF file');
+                const f = item.getAsFile();
+                if (f.type === 'application/pdf') {
+                    file = f;
+                    break;
                 }
             }
-        });
+        }
     } else {
         // Use DataTransfer interface to access the file(s)
-        [...ev.dataTransfer.files].forEach((file, i) => {
-            if (file.type === 'application/pdf') {
-                console.log(`File ${i}: ${file.name}`);
-                updateDropZoneText(file.name);
-            } else {
-                alert('Please drop a PDF file');
+        for (const f of ev.dataTransfer.files) {
+            if (f.type === 'application/pdf') {
+                file = f;
+                break;
             }
-        });
+        }
+    }
+    if (file) {
+        updateDropZoneText(file.name);
+        // Set the file to the file input so the rest of the logic works
+        const fileInput = document.getElementById('fileInput');
+        const dataTransfer = new DataTransfer();
+        dataTransfer.items.add(file);
+        fileInput.files = dataTransfer.files;
+    } else {
+        alert('Please drop a PDF file');
     }
 }
 
