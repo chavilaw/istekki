@@ -1,3 +1,46 @@
+# Server Setup Instructions
+
+This project consists of a Go backend server and a frontend application. Here's how to get it running:
+
+## Prerequisites
+
+- Go 1.x installed on your system
+- A modern web browser
+
+## Starting the Server
+
+1. Open a terminal in the project root directory
+2. Run the following command to start the server:
+   ```bash
+   go run . -mode server
+   ```
+3. The server will start and be available at http://localhost:8081
+
+## Features
+
+- The server provides a web interface for uploading and processing PDF files
+- Static files are served from the `front-end` directory
+- PDF uploads are handled via the `/upload` endpoint
+
+## CLI Mode
+
+The application can also be run in CLI mode for batch processing:
+
+```bash
+# Extract fields from a PDF
+go run . -mode cli -cmd extract -in input.pdf -out output.json
+
+# Generate a report from JSON
+go run . -mode cli -cmd report -in output.json
+```
+
+## Troubleshooting
+
+If you encounter any issues:
+1. Make sure you're in the correct directory
+2. Verify that all Go dependencies are installed
+3. Check that port 8081 is not being used by another application
+
 # Istekki PDF Form Extractor
 
 A simple Go CLI tool to extract filled form fields from a tagged PDF (AcroForm) and output them as JSON, then generate human-readable reports from that JSON.
@@ -29,7 +72,7 @@ A simple Go CLI tool to extract filled form fields from a tagged PDF (AcroForm) 
     
     
     ```bash
-    git clone https://github.com/<your-username>/istekki.git
+    git clone https://gitea.kood.tech/iidapuomila/istekki.git
     cd istekki
     ```
     
@@ -152,4 +195,4 @@ go run . -cmd report -in data.json
 
 ## 📄 License
 
-MIT License © <Your Name>
+MIT License © Iida, Tuukka, Chavilah (kood/sisu)
