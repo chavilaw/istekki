@@ -103,7 +103,7 @@ html{
 
 textarea {
     width: 100%;
-    min-height: 250px;
+    min-height: 150px;
     height: 100%;
     border: none;
     border-radius: 20px;

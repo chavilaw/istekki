@@ -35,28 +35,24 @@ document.addEventListener('DOMContentLoaded', function() {
                         return;
                     }
                     const data = await response.json();
-                    // Group and label fields for a more readable summary
+                    
+                    // Extract relevant fields
+                    const surname = data['Sukunimi'] || '';
+                    const firstname = data['Etunimi'] || '';
+                    const periodStart = data['alkupäivä'] || '';
+                    const periodEnd = data['loppupäivä'] || '';
+                    const contactRaw = data['Hoitavan tahon yhteyshenkilö nimi ja ammatti yhteystiedot puhelinnumero puhelinaika ja sähköpostiosoite'] || '';
+                    
+                    // Parse contact: expected format "Name, Title, ..."
+                    const parts = contactRaw.split(',');
+                    const contactName = parts[0]?.trim() || '';
+                    const contactTitle = parts[1]?.trim() || '';
+
+                    // Construct sentences in the desired format
                     let output = '';
-                    output += 'Opiskelijan tiedot:\n';
-                    output += `Etunimi: ${data['Etunimi'] || ''}\n`;
-                    output += `Sukunimi: ${data['Sukunimi'] || ''}\n`;
-                    output += `Henkilötunnus: ${data['Henkilötunnus'] || ''}\n\n`;
-
-                    output += 'Yhteyshenkilö:\n';
-                    output += `${data['Hoitavan tahon yhteyshenkilö nimi ja ammatti yhteystiedot puhelinnumero puhelinaika ja sähköpostiosoite'] || ''}\n\n`;
-
-                    output += `Koulu: ${data['Koulu  luokka  ryhmä'] || ''}\n\n`;
-
-                    output += 'Lääkäri / psykologi:\n';
-                    output += `Allekirjoitus ja nimenselvennys: ${data['Lääkäri / psykolgi - allekirjoitus ja nimenselvennys'] || ''}\n\n`;
-
-                    output += `Paikka ja päivämäärä: ${data['Paikka ja päivämäärä'] || ''}\n\n`;
-
-                    output += `Selvityksen johtopäätös: ${data['Selvityksen keskeinen johtopäätösperuste'] || ''}\n\n`;
-
-                    output += 'Aikaväli:\n';
-                    output += `alkupäivä: ${data['alkupäivä'] || ''}\n`;
-                    output += `loppupäivä: ${data['loppupäivä'] || ''}\n`;
+                    output += `${contactTitle} ${contactName} on selvittänyt opiskelija/oppilas ${firstname} ${surname} tuen tarpeen erityisin opetusjärjestelyin ${periodStart}.\n\n`;
+                    output += `${contactName} kirjaa, että on vahvistanut lääkärin/psykologin selvitykset / tutkimukset terveydentilasta on tehty tuen järjestämiseksi erityisin opetusjärjestelyin.\n\n`;
+                    output += `Selvitys on voimassa ${periodStart} - ${periodEnd} välisenä aikana.`;
 
                     textarea.value = output;
                 } catch (err) {
