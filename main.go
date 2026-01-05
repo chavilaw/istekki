@@ -18,14 +18,23 @@ func main() {
 	flag.Parse()
 
 	if *mode == "server" {
-		// Serve static files from the front-end directory
-		fs := http.FileServer(http.Dir("front-end"))
-		http.Handle("/", fs)
-
 		// Handle PDF upload
 		http.HandleFunc("/upload", handleUpload)
 
+		// Serve static files from the front-end directory
+		fs := http.FileServer(http.Dir("front-end"))
+
+		// Redirect root to main.html, otherwise serve static files
+		http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+			if r.URL.Path == "/" {
+				http.Redirect(w, r, "/main.html", http.StatusFound)
+				return
+			}
+			fs.ServeHTTP(w, r)
+		})
+
 		fmt.Println("Server running on http://localhost:8081")
+		fmt.Println("Landing page: http://localhost:8081/main.html (root redirects automatically)")
 		log.Fatal(http.ListenAndServe(":8081", nil))
 		return
 	}

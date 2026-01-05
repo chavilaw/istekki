@@ -3,33 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/main.css">
-    <link rel="stylesheet" href="css/header.css">
-    <link rel="stylesheet" href="css/login.css">
+    <script src="https://cdn.tailwindcss.com"></script>
     <link href='https://fonts.googleapis.com/css?family=Roboto' rel='stylesheet'>
+    <link rel="stylesheet" href="css/custom.css">
     <title>Login</title>
     <script src="js/main.js" defer></script>
 </head>
-<body>
-    <div class="wrapper">
-        <div class="form">
-            <div class="form-header">
-                <a href="main.html" class="close-button">&times;</a>
-                <h2>Member Login</h2>
-                <p>Welcome back! Please enter your details.</p>
-            </div>
-            <div class="form-input">
-                <label for="username">Username</label>
-                <input type="text" id="username">
-                
-            </div>
-            <div class="form-input">
-                <label for="password">Password</label>
-                <input type="password" id="password">
-            </div>
-            <div class="form-submit">
-                <button>Login</button>
-            </div>
+<body class="min-h-screen flex items-center justify-center bg-gray-100 p-4">
+    <div class="bg-white p-8 rounded-lg shadow-lg w-full max-w-md relative">
+        <div class="relative text-center mb-8">
+            <a href="main.html" class="absolute -top-2 -right-2 text-2xl text-gray-600 w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 hover:text-gray-900 transition-colors duration-200">&times;</a>
+            <h2 class="text-2xl font-semibold text-gray-900 mb-2">Member Login</h2>
+            <p class="text-gray-600">Welcome back! Please enter your details.</p>
+        </div>
+        <div class="mb-6">
+            <label for="username" class="block mb-2 text-gray-700">Username</label>
+            <input type="text" id="username" class="w-full px-3 py-3 border border-gray-300 rounded-md text-base focus:outline-none focus:ring-2 focus:ring-gray-400">
+        </div>
+        <div class="mb-6">
+            <label for="password" class="block mb-2 text-gray-700">Password</label>
+            <input type="password" id="password" class="w-full px-3 py-3 border border-gray-300 rounded-md text-base focus:outline-none focus:ring-2 focus:ring-gray-400">
+        </div>
+        <div>
+            <button class="w-full py-3 bg-gray-900 text-white rounded-md text-base cursor-pointer hover:bg-gray-800 transition-colors duration-200">Login</button>
         </div>
     </div>
 </body>

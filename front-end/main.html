@@ -3,53 +3,48 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/main.css">
-    <link rel="stylesheet" href="css/header.css">
-    <link rel="stylesheet" href="css/login.css">
+    <script src="https://cdn.tailwindcss.com"></script>
     <link href='https://fonts.googleapis.com/css?family=Roboto' rel='stylesheet'>
+    <link rel="stylesheet" href="css/custom.css">
     <title>Istekki</title>
     <script src="js/main.js" defer></script>
 </head>
 
-<body>
-    <header class="header">
-        <div class="header-container">
-            <div class="row">
-                <div class="logo">
-                    <a href="main.html"><img src="logo.jpg"></a>
+<body class="bg-gray-100 min-h-screen flex flex-col">
+    <header class="fixed top-0 left-0 right-0 bg-white z-50 border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-8 sm:px-16">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center">
+                    <a href="main.html"><img src="logo.jpg" class="h-12 w-auto"></a>
                 </div>
-                <div class="nav">
-                    <nav>
-                        <ul>
-                            <li><a href="Login.html">Login</a></li>
-                            <li class="bookdemo"><a href="demo.html">Book Demo</a></li>
-                        </ul>
-                    </nav>
-                </div>
+                <nav>
+                    <ul class="flex gap-4 items-center">
+                        <li><a href="Login.html" class="text-gray-800 hover:bg-gray-100 px-4 py-2 rounded-full transition-colors duration-300 font-medium text-sm">Login</a></li>
+                        <li><a href="demo.html" class="bg-green-500 hover:bg-green-600 text-white px-5 py-2 rounded-full transition-colors duration-300 font-medium text-sm">Book Demo</a></li>
+                    </ul>
+                </nav>
             </div>
         </div>
     </header>
 
-    <div class="wrapper">
-        <div class="drop">
-            <h3>Tiivistä asiakkaan pdf tiedosto luettavaksi vain yhdellä klikkauksella</h3>
-            <p>Lataa tiedosto ja saa tiivistelmä hetkessä</p>
+    <div class="flex-1 flex flex-col items-center justify-center w-full px-8 py-8 mt-20">
+        <div class="text-center max-w-4xl w-full">
+            <h3 class="text-3xl font-semibold mb-4 text-gray-900">Tiivistä asiakkaan pdf tiedosto luettavaksi vain yhdellä klikkauksella</h3>
+            <p class="text-base text-gray-600 mb-8">Lataa tiedosto ja saa tiivistelmä hetkessä</p>
 
-            <input type="file" id="fileInput" accept=".pdf" style="display: none;">
-            <div id="drop-zone" onclick="document.getElementById('fileInput').click()" ondrop="dropHandler(event)" ondragover="dragOverHandler(event)" ondragenter="dragEnterHandler(event)" ondragleave="dragLeaveHandler(event)">
-                <i>Drop or Click to upload</i>
+            <input type="file" id="fileInput" accept=".pdf" class="hidden">
+            <div id="drop-zone" onclick="document.getElementById('fileInput').click()" ondrop="dropHandler(event)" ondragover="dragOverHandler(event)" ondragenter="dragEnterHandler(event)" ondragleave="dragLeaveHandler(event)" class="border-2 border-dashed border-green-500 rounded-3xl p-12 text-center bg-white cursor-pointer transition-all duration-300 hover:border-green-600 hover:bg-gray-50">
+                <i class="text-sm text-gray-600 block mt-4">Drop or Click to upload</i>
             </div>
 
-            <div class="button">
-                <button>Generate Summary</button>
+            <div class="flex justify-center items-center mt-8">
+                <button id="generateButton" class="border border-gray-500 bg-transparent px-5 py-2 rounded-lg text-sm text-gray-600 hover:bg-gray-500 hover:text-white transition-all duration-300">Generate Summary</button>
             </div>
 
-            <div class="summary">
-                <textarea readonly></textarea>
+            <div class="summary hidden justify-center items-center mt-8">
+                <textarea readonly class="w-full min-h-[150px] border-none rounded-3xl p-5 text-sm text-gray-900 resize-y"></textarea>
             </div>
         </div>
-
-        
     </div>
 
     <footer>

@@ -67,7 +67,7 @@ go run . -mode server
 ```
 
 The server will be available at http://localhost:8081. You can then:
-- Access the web interface through your browser
+- Access the web interface at **http://localhost:8081/main.html** (or http://localhost:8081 will redirect to the landing page)
 - Upload PDFs through the interface
 - View the extracted data and reports
 

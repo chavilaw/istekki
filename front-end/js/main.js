@@ -3,7 +3,7 @@ document.addEventListener('DOMContentLoaded', function() {
     console.log('External JavaScript loaded!');
     
     function init() {
-        const generateButton = document.querySelector('.button button');
+        const generateButton = document.getElementById('generateButton');
         const fileInput = document.getElementById('fileInput');
         const textarea = document.querySelector('.summary textarea');
 
@@ -12,7 +12,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 // Show the summary div
                 const summaryDiv = document.querySelector('.summary');
                 if (summaryDiv) {
-                    summaryDiv.classList.add('show');
+                    summaryDiv.classList.remove('hidden');
+                    summaryDiv.classList.add('flex');
                 }
 
                 if (!fileInput.files || fileInput.files.length === 0) {
